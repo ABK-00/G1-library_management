@@ -1,0 +1,72 @@
+name: User Story
+description: Record an agreed product backlog item
+title: "[STORY] "
+labels: ["user-story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Create one issue per agreed user story. Do not guess estimates or assign owners before team discussion.
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      description: Use "As a [user], I want [capability], so that [benefit]."
+      placeholder: "As a ... I want ... so that ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable, testable conditions for acceptance.
+      placeholder: |
+        - Given ...
+          When ...
+          Then ...
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Agree this with the team. Leave blank until prioritised.
+      options:
+        - P0 - Critical
+        - P1 - High
+        - P2 - Medium
+        - P3 - Low
+    validations:
+      required: false
+  - type: input
+    id: story_points
+    attributes:
+      label: Agreed story points
+      description: Enter only after Planning Poker consensus (e.g. 1, 2, 3, 5, 8, 13).
+      placeholder: "Not estimated yet"
+    validations:
+      required: false
+  - type: textarea
+    id: poker
+    attributes:
+      label: Planning Poker notes
+      description: Record final consensus, notable discussion and assumptions.
+    validations:
+      required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and notes
+      description: Identify blockers, assumptions or related stories.
+    validations:
+      required: false
+  - type: checkboxes
+    id: ready
+    attributes:
+      label: Definition of Ready
+      options:
+        - label: User and outcome are clear.
+        - label: Acceptance criteria are testable.
+        - label: Dependencies and questions are identified.
+        - label: Priority is agreed by the team.
+        - label: Story points are agreed by Planning Poker.
