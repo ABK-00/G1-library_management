@@ -1,8 +1,11 @@
 # GitHub Projects Board Setup — Team Product Backlog
 
 Board name (per README §1): **Team Product Backlog**, owned by `ABK-00`,
-linked to this repository. Issues/labels/milestones are the source of
-truth today; the Project board mirrors them. One-time setup:
+linked to this repository — live at
+https://github.com/users/ABK-00/projects/2 (created 14 Dec 2026; all 24
+draft issues added with Priority/Story Points/Sprint set from labels, all
+in *Product Backlog*). Issues/labels/milestones remain the source of
+truth; the Project board mirrors them. Reproducible setup:
 `scripts/setup-project.ps1` (see §5 — needs the `project` OAuth scope).
 
 ## 1. Columns = Status field (Board view grouped by Status)
@@ -18,9 +21,11 @@ Use exactly the statuses in README §2/§3:
 | **Done** | Acceptance criteria + Definition of Done met, demoable | No limit (archive weekly to keep the board readable) | — |
 
 Status options on a default GitHub Project are `Todo / In Progress / Done`.
-Rename/add options to the five above: project → `...` on the Status field
-→ edit options (or let `setup-project.ps1` attempt it via GraphQL and
-finish manually — field-option editing via API is limited).
+On this board they were set to the five above via the GraphQL
+`updateProjectV2Field` mutation (Todo renamed to *Product Backlog* keeping
+its option id, so card values survived). `setup-project.ps1` does the same
+preserving-id update; manual fallback: project → `...` on the Status
+field → edit options.
 
 ### Why these WIP limits?
 
@@ -69,20 +74,20 @@ effort/complexity/uncertainty*. A P0 can be 2 pts; a P3 can be 8 pts.
 
 ## 5. One-time creation (needs your interactive auth)
 
-Your current `gh` token lacks the `project` scope, and that grant *must*
-be done interactively by you (browser device flow):
+The `project` scope grant *must* be done interactively by the account
+owner (browser device flow), once:
 
 ```powershell
 gh auth refresh -s project -s read:project --hostname github.com
-.\scripts\setup-project.ps1     # creates board + fields, links repo, adds all issues, sets Priority/Points/Sprint from labels
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # if script loading is disabled
+.\scripts\setup-project.ps1     # creates board + fields + 5 Status options, links repo, adds all issues, sets Priority/Points/Sprint
 ```
 
-Then in the UI: set the five Status options (§1), open the Board view,
-group by Status, set WIP limits 2/2, and drag *Sprint 1* stories from
-Product Backlog → Ready as they meet Definition of Ready.
-
-Until then everything is already trackable here: **Issues** (stories with
-acceptance criteria), **Labels** (priority/estimate/area), **Milestones**
+Done for this board on 14 Dec 2026 (Project #2, 24 cards). Remaining UI
+steps: open the Board view, group by Status, set WIP limits 2/2, add the
+§4 workflows, and drag *Sprint 1* stories from Product Backlog → Ready as
+they meet Definition of Ready. Everything is also trackable via **Issues**
+(acceptance criteria), **Labels** (priority/estimate/area), **Milestones**
 (Sprint 1–4 + MVP v0.1), and `docs/PRODUCT_BACKLOG.md`.
 
 ## 6. Weekly routine (1-week sprints)

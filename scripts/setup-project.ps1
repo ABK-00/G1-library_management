@@ -1,5 +1,5 @@
 # Create the GitHub Project board "Team Product Backlog" and populate it
-# from the issues/labels created by scripts/setup-backlog.py.
+# from the issues/labels created by scripts/setup-backlog.mjs.
 #
 # PREREQUISITE (interactive, must be run by you - browser device flow):
 #   gh auth refresh -s project -s read:project --hostname github.com
@@ -7,9 +7,9 @@
 #   .\scripts\setup-project.ps1
 #
 # Idempotent-ish: re-running reuses the existing project/fields if found,
-# and simply re-adds/re-sets issue items. Status options (5 columns) cannot
-# be fully set via `gh project field-create` (Status is a default field);
-# finish that one step in the UI - see docs/BOARD_SETUP.md §1.
+# and simply re-adds/re-sets issue items. The 5 Status options are set via
+# the GraphQL updateProjectV2Field mutation (preserving option ids so item
+# values survive); finish WIP limits/workflows in the UI - docs/BOARD_SETUP.md.
 
 $ErrorActionPreference = "Continue"
 $Owner = "ABK-00"
@@ -57,8 +57,30 @@ if ($fieldNames -notcontains "Sprint") {
 }
 Write-Host "Fields now:"; gh project field-list $number --owner $Owner
 
+Write-Host "== Status options: Product Backlog, Ready, In Progress, Review / Testing, Done =="
+try {
+    $statusField = $fields.fields | Where-Object { $_.name -eq "Status" } | Select-Object -First 1
+    if ($statusField) {
+        $idByName = @{}
+        if ($statusField.options) { foreach ($o in $statusField.options) { $idByName[$o.name] = $o.id } }
+        # Rename Todo -> Product Backlog (keeping its id preserves card values)
+        $pbIdPart = ""; if ($idByName["Todo"]) { $pbIdPart = "id:`"$($idByName["Todo"])`"," }
+        $ipIdPart = ""; if ($idByName["In Progress"]) { $ipIdPart = "id:`"$($idByName["In Progress"])`"," }
+        $dnIdPart = ""; if ($idByName["Done"]) { $dnIdPart = "id:`"$($idByName["Done"])`"," }
+        $mut = 'mutation { updateProjectV2Field(input:{fieldId:"' + $statusField.id + '", singleSelectOptions:[{' + $pbIdPart + 'name:"Product Backlog",color:GRAY,description:""},{name:"Ready",color:BLUE,description:""},{' + $ipIdPart + 'name:"In Progress",color:YELLOW,description:""},{name:"Review / Testing",color:ORANGE,description:""},{' + $dnIdPart + 'name:"Done",color:PURPLE,description:""}]}) { projectV2Field { ... on ProjectV2SingleSelectField { name options { name } } } } }'
+        gh api graphql -f "query=$mut"
+        Write-Host "Status options updated (fallback if this errored: set them in the UI, docs/BOARD_SETUP.md §1)"
+    }
+} catch { Write-Host "Status update skipped: $($_.Exception.Message)" }
+
 Write-Host "== Add all open issues; set Priority / Story Points / Sprint from labels =="
-$issuesJson = gh issue list --repo $Repo --state open --limit 200 --format json 2>$null | ConvertFrom-Json
+# NOTE: capture raw output first and fail loudly - piping gh straight into
+# ConvertFrom-Json once yielded an empty list and silently added 0 cards.
+$issueRaw = gh issue list --repo $Repo --state open --limit 200 --json number,title,url,labels,milestone
+if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($issueRaw)) { throw "gh issue list failed - check repo scope/network, then re-run." }
+$issuesJson = @($issueRaw | ConvertFrom-Json)
+Write-Host "Found $($issuesJson.Count) open issue(s)."
+if ($issuesJson.Count -eq 0) { throw "No open issues returned - refusing to finish with an empty board." }
 foreach ($issue in $issuesJson) {
     $url = $issue.url
     gh project item-add $number --owner $Owner --url $url 2>$null | Out-Null
@@ -86,7 +108,6 @@ foreach ($issue in $issuesJson) {
 
 Write-Host ""
 Write-Host "DONE. Finish in the UI (docs/BOARD_SETUP.md §1):"
-Write-Host " 1. Status field -> options: Product Backlog, Ready, In Progress, Review / Testing, Done"
-Write-Host " 2. Board view grouped by Status; set WIP limits: In Progress = 2, Review / Testing = 2"
-Write-Host " 3. Workflows: issue closed -> Done; PR opened -> Review / Testing"
-Write-Host "Project: https://github.com/orgs/$Owner/projects/$number  (or https://github.com/users/$Owner/projects/$number)"
+Write-Host " 1. Board view grouped by Status; set WIP limits: In Progress = 2, Review / Testing = 2"
+Write-Host " 2. Workflows: issue closed -> Done; PR opened -> Review / Testing"
+Write-Host "Project: https://github.com/users/$Owner/projects/$number"
