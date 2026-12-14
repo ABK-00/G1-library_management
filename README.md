@@ -3,6 +3,8 @@
 This repository is the team's workspace for backlog planning, Scrum tracking, estimation and delivery evidence.
 
 > **Project status:** Project scope and requirements are not yet finalised. Do not create fictional user stories, owners, priorities or estimates. Populate the backlog after the team agrees on the project.
+>
+> **Starter board prepared (14 Dec 2026, at repo owner's request):** a *proposed draft* generic web/SaaS backlog now exists as GitHub issues/labels/milestones (Sprints 1–4, 1-week) with the board columns, WIP limits, fields and Planning Poker process documented in [`docs/PRODUCT_BACKLOG.md`](docs/PRODUCT_BACKLOG.md) and [`docs/BOARD_SETUP.md`](docs/BOARD_SETUP.md). All draft stories/priorities/estimates are labelled `draft` and must be validated in refinement/Planning Poker before becoming agreed scope. Create the Project board itself with `scripts/setup-project.ps1` after granting the `project` scope (see BOARD_SETUP §5).
 
 ## 1. Start here
 
