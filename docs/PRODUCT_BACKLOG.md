@@ -1,126 +1,108 @@
-# Product Backlog — Generic Web/SaaS Starter (Draft for Refinement)
+# Product Backlog — Library Management System (Draft for Refinement)
 
-> **Status: PROPOSED DRAFT (14 Dec 2026), created at the repo owner's request.**
-> The product scope is not finalised yet (see README). Every story, priority,
-> point estimate and owner below is a *starting proposal* to be validated,
-> changed or deleted in backlog refinement and a real Planning Poker session.
-> Nothing here is agreed scope until the team confirms it. Owner for all
-> items initially: `@ABK-00` (performed remotely as assignee on GitHub).
+> **Status: PROPOSED DRAFT, adapted to a Library Management System on
+> 15 Dec 2026** (stack: HTML/CSS/Bootstrap 5, PHP + PDO, JavaScript, MySQL —
+> PostgreSQL-compatible design). All stories/priorities/points are
+> *proposals* to validate at refinement/Planning Poker — see README.
+> Owner: `@ABK-00`. All 24 items are on the
+> [Team Product Backlog board](https://github.com/users/ABK-00/projects/2),
+> Status = Product Backlog, with Priority / Story Points / Sprint set.
 
-## How to read this backlog
+## Domain rules (assumptions to confirm with the team/librarian)
 
-- Format follows `.github/ISSUE_TEMPLATE/user-story.yml`:
-  *As a … I want … so that …* + testable Given/When/Then acceptance criteria.
-- **Priority** (business value/urgency, per README §3): `P0` Critical,
-  `P1` High, `P2` Medium, `P3` Low.
-- **Story points** (relative effort/complexity/uncertainty): Fibonacci
-  `1, 2, 3, 5, 8, 13`. Points are **proposed** Planning Poker starting
-  points — re-vote with the whole team and record the consensus in each
-  issue. >8 means *split the story*, do not just estimate bigger.
-- **Sprints:** 1 week (owner's choice). Target capacity ≈13 pts/week for a
-  solo/small team until real velocity is measured — treat as a planning
-  assumption, not a commitment.
+- **Roles:** *Librarian* (staff; seeded first account, manages books,
+  members, loans, exports) and *Member* (reader; self-registers or is
+  registered at the desk, sees catalogue + own loans/profile only).
+- **One record per title:** a Book has `total_copies` and
+  `available_copies`. (Copy-level barcodes are a future split, not MVP.)
+- **Loans:** issuing decrements availability in one DB transaction;
+  due date = borrow date + library loan period (default **14 days**);
+  return increments availability; fine = days late × fine-per-day
+  (librarian-configurable in #10). A book with unreturned loans cannot
+  be removed (#17).
+- **Reminders MVP:** dashboard overdue list + member "Overdue" badges
+  (#9 spike confirms; email reminders are backlog, #21–24 below).
 
 ## Epics
 
-| # | Epic | Priority | Outcome |
-|---|------|----------|---------|
-| E1 | Foundation & developer setup | P0 | Repo, environments, CI skeleton, branching — work can start safely |
-| E2 | Authentication & user accounts | P0 | Users can sign up, log in, stay signed in, recover access |
-| E3 | Core workspace & main records | P0 | The main CRUD journey works end-to-end |
-| E4 | Dashboard, sharing & notifications | P1 | Users see value at a glance and can collaborate |
-| E5 | Quality, security & MVP release | P0 | Tested, documented, releasable MVP |
+| # | Epic | Pri | Outcome |
+|---|------|-----|---------|
+| #1 | Foundation & PHP project setup | P0 | Bootstrap/PHP/MySQL skeleton runs from SETUP docs |
+| #2 | User accounts & roles | P0 | Members register/login; librarian-only pages protected |
+| #3 | Catalogue, members & loans | P0 | Add/search books; issue/return loans with fines |
+| #4 | Dashboard & member self-service | P1 | Librarian sees overdue/stock; members see My Loans |
+| #5 | Quality, security & MVP release | P0 | Prepared statements, CSRF, checks, v0.1 tag |
 
-## Sprint-ready draft stories (proposed)
+## Sprint plan (1-week sprints, ≈13 pts/week assumed)
 
-### Sprint 1 — Foundation + access (12 pts)
+### Sprint 1 — Foundation + accounts (12 pts)
+| # | Story | Pri | Pts |
+|---|-------|-----|-----|
+| #6 | [TASK] PHP structure, Bootstrap layout & DB config | P1 | 3 |
+| #7 | Register Member & Librarian accounts | P0 | 5 |
+| #8 | Log in/out with role-based sessions | P0 | 3 |
+| #9 | [SPIKE] Due-date reminder options (½ day) | P2 | 1 |
 
-| Story | Pri | Pts | Owner | Depends on |
-|-------|-----|-----|-------|------------|
-| [TASK] Set up repo structure, env config & CI skeleton | P1 | 3 | @ABK-00 | — |
-| Sign up with email & password | P0 | 5 | @ABK-00 | foundation |
-| Log in / log out with a secure persistent session | P0 | 3 | @ABK-00 | sign up |
-| [SPIKE] Evaluate notification approach for later sprints | P2 | 1 | @ABK-00 | — (time-box ½ day) |
+### Sprint 2 — Catalogue & members (13 pts)
+| #10 | Complete member profile & loan settings (14d/fine) | P0 | 3 |
+| #11 | Add a book to the catalogue | P0 | 5 |
+| #12 | Browse, search & filter the catalogue | P0 | 5 |
 
-### Sprint 2 — Core journey (13 pts)
+### Sprint 3 — Borrow & return (14 pts)
+| #13 | Issue a loan (borrow a book) | P0 | 5 |
+| #20 | Return a book & calculate fine | P0 | 3 |
+| #14 | Reset forgotten password | P1 | 3 |
+| #16 | Validation, empty states & accessibility | P1 | 3 |
 
-| Story | Pri | Pts | Owner | Depends on |
-|-------|-----|-----|-------|------------|
-| Set up workspace/profile after sign-up | P0 | 3 | @ABK-00 | log in |
-| Create a main record (core entity) | P0 | 5 | @ABK-00 | workspace |
-| List & search main records (pagination) | P0 | 5 | @ABK-00 | create |
+### Sprint 4 — Dashboard & release (16 pts)
+| #15 | Librarian dashboard & member My Loans | P1 | 5 |
+| #17 | Edit book details & remove a book | P1 | 3 |
+| #18 | Export catalogue & loans to CSV | P2 | 3 |
+| #19 | [TASK] MVP hardening, security, docs, release | P1 | 5 |
 
-### Sprint 3 — Manage + overview (14 pts)
+### Backlog (unscheduled)
+| #21 | Reserve an unavailable book (hold queue) | P2 | 8 (split candidate) |
+| #22 | Dark mode theme | P3 | 5 |
+| #23 | Advanced filters & member reading list | P3 | 8 (split candidate) |
+| #24 | Loan history & audit trail | P3 | 5 |
 
-| Story | Pri | Pts | Owner | Depends on |
-|-------|-----|-----|-------|------------|
-| Edit & delete own records (with confirmation) | P0 | 3 | @ABK-00 | create |
-| Reset forgotten password by email | P1 | 3 | @ABK-00 | sign up |
-| Dashboard: counts & recent activity | P1 | 5 | @ABK-00 | list/search |
-| Validation, empty states & accessibility basics | P1 | 3 | @ABK-00 | create, list |
+Adaptation notes vs the generic draft: borrow/return (core journey)
+moved into Sprint 3; #20 promoted from backlog (notifications) to
+P0/3pts; #13 re-estimated 3→5 (transaction/availability/due-date);
+#17 replaced (Invite, 8) with Edit/remove book (3); sprint total
+unchanged: **55 pts**.
 
-### Sprint 4 — Collaborate + release (16 pts)
+## Planning Poker rationale — two largest-risk 5-point stories
 
-| Story | Pri | Pts | Owner | Depends on |
-|-------|-----|-----|-------|------------|
-| Invite a teammate & share a workspace | P1 | 8 | @ABK-00 | workspace, reset* |
-| Export my data (download) | P2 | 3 | @ABK-00 | list/search |
-| [TASK] MVP hardening: tests, CI gate, docs, release checklist | P1 | 5 | @ABK-00 | all above |
+1. **#13 Issue a loan — 5 pts.** The risk is not the form, it is the
+   invariant *available_copies never goes negative and loan+decrement
+   are atomic*. A "2" vote assumes no transaction/race handling; an
+   "8" assumes member loan limits and fines at issue time. Team must
+   agree the AC scope (transaction, same-book-twice block) or split.
+2. **#11 Add a book — 5 pts (reference 5).** Known CRUD shape, but
+   ISBN uniqueness, edition duplicates and copies maths drive the
+   spread. Agree: duplicate ISBN = reject (MVP), years/copies bounds.
 
-\* Invite needs working email delivery; if email isn't ready, split this
-story (see rationale below) or move the password-reset story earlier.
+Scale: Fibonacci 1, 2, 3, 5, 8, 13 · >8 = split · `?` = spike (#9).
+Points ≠ hours. Sprint capacity ~13 is an assumption until Sprint 1
+velocity is measured.
 
-### Backlog (not scheduled — groom before estimating into a sprint)
+## Forecast (no history yet — assumptions stated)
 
-| Story | Pri | Proposed pts | Note |
-|-------|-----|--------------|------|
-| Email notifications for key events | P2 | 5 | Depends on spike outcome |
-| Social sign-in (one provider to start) | P2 | 8 | Split candidate: provider-by-provider |
-| Dark mode | P3 | 5 | Design tokens first |
-| Advanced filters & saved views | P3 | 8 | Split candidate: filter, then save |
-| Activity/audit history | P3 | 5 | — |
+MVP = 55 pts. Best 16/wk → **4 sprints** · Likely 13/wk → **5** ·
+Worst 8/wk → **7**. Existing milestone dates fall over Christmas/
+New Year — expect the low end and/or move Sprint 1's start. Re-forecast
+with actual velocity after Sprint 1; never invent historical dates.
 
-## Planning Poker rationale — two largest stories
+## Database & pages
 
-1. **Invite a teammate & share a workspace — 8 pts (largest, split watch).**
-   Unknowns: email delivery reliability, what "share" permits (read-only vs
-   edit), removing a member, and what happens to that user's records.
-   Poker discussion point: if estimates diverge 3 vs 13, split into
-   "invite by email (accept/decline)" (est. 5) and "member roles &
-   removal" (est. 5) *before* the sprint. Rule: >8 → split, don't carry.
-2. **Create a main record — 5 pts (representative 5).**
-   Known shape (form + validation + persistence + success/error states)
-   but carries unknowns: file uploads? field-level validation rules?
-   duplicate handling? A 2-vote means "trivial form", an 8-vote means
-   "uploads + complex validation" — the spread *is* the discussion; the
-   team must agree which scope the 5 covers and write it into the
-   acceptance criteria.
+See [`DATABASE_SCHEMA.md`](DATABASE_SCHEMA.md) — users, books, loans,
+library_settings (+ SQL DDL sketch) and the Bootstrap page list
+(public catalogue, member pages, librarian admin pages).
 
-## Release forecast (assumptions stated — no history yet)
+## Definition of Ready / Done
 
-MVP scope above = **55 proposed points** (Sprints 1–4). No completed
-sprints exist yet, so velocity is an assumption to be replaced by actuals
-after Sprint 1 (README §8: record real dates, never invent history).
-
-| Scenario | Assumed velocity (1-week sprints) | Sprints to finish 55 pts |
-|----------|-----------------------------------|--------------------------|
-| Best | 16 pts/sprint | 4 sprints |
-| Likely | 13 pts/sprint | 5 sprints |
-| Worst | 8 pts/sprint (holidays, discoveries, part-time) | 7 sprints |
-
-Caution: the suggested Sprint 1–4 milestone dates fall over
-Christmas/New Year — expect the low end of velocity then and re-forecast
-with measured velocity from Sprint 1 onward. Never convert points to hours.
-
-## Definition of Ready (all must be true before Status = Ready)
-
-- [ ] User & outcome clear; story in *As a… I want… so that…* form
-- [ ] Acceptance criteria specific and testable (Given/When/Then)
-- [ ] Dependencies & open questions identified
-- [ ] Priority (P0–P3) agreed · Owner assigned · Points agreed by Planning Poker
-- [ ] Small enough to finish within one 1-week sprint (≤5 ideal, 8 = split-discuss)
-
-## Definition of Done (see README §6)
-
-All acceptance criteria pass · tests green · reviewed · merged to target
-branch · docs updated · demonstrable at Sprint Review.
+Ready: clear user+outcome, testable Given/When/Then AC, dependencies
+known, priority+owner agreed, Planning-Poker points agreed, fits in
+one sprint. Done: AC pass, prepared statements/CSRF checked, reviewed,
+merged, docs updated, demoable at Sprint Review (README §6).
