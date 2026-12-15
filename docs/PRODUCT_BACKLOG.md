@@ -84,8 +84,9 @@ unchanged: **55 pts**.
    spread. Agree: duplicate ISBN = reject (MVP), years/copies bounds.
 
 Scale: Fibonacci 1, 2, 3, 5, 8, 13 · >8 = split · `?` = spike (#9).
-Points ≠ hours. Sprint capacity ~13 is an assumption until Sprint 1
-velocity is measured.
+Points ≠ hours. Sprint capacity ~13/wk was a solo-team assumption;
+with **5 members** (see `TEAM_SPRINT_GUIDE.md`) keep Sprint 1 at 12 pts
+as calibration, then commit to *measured* velocity from Sprint 2 on.
 
 ## Forecast (no history yet — assumptions stated)
 

@@ -16,8 +16,8 @@ Use exactly the statuses in README §2/§3:
 |-----------------|---------|-----------|-----------|
 | **Product Backlog** | All ideas & unrefined stories, ordered by priority | No limit (but keep the top ~2 sprints groomed) | Refinement moves items right, never the reverse silently |
 | **Ready** | Definition of Ready met; selected/available for a sprint | Keep ≈ next sprint's worth (e.g. ≤6 cards for a 1-week sprint at ~13 pts) | Pull only when the Sprint goal needs it, or In Progress has a free slot |
-| **In Progress** | Actively being built | **Max 2 cards total** | Do not start a 3rd card — help finish/block-unstick first |
-| **Review / Testing** | PR up / being verified against acceptance criteria | **Max 2 cards total** | Returning to In Progress for fixes is normal; still counts |
+| **In Progress** | Actively being built | **Max 4 cards** (5-person team: one per developer; was 2 in the generic solo draft) | Do not start a 5th card — help finish/block-unstick first |
+| **Review / Testing** | PR up / being verified against acceptance criteria | **Max 3 cards** | Returning to In Progress for fixes is normal; still counts |
 | **Done** | Acceptance criteria + Definition of Done met, demoable | No limit (archive weekly to keep the board readable) | — |
 
 Status options on a default GitHub Project are `Todo / In Progress / Done`.
@@ -31,8 +31,9 @@ field → edit options.
 
 - WIP limits expose bottlenecks: a full *Review / Testing* column means
   "review is the constraint", not "start more coding".
-- README's team policy is **2 / 2**. If you are the only developer, use
-  **1–2 in In Progress, 2 in Review** — the rule matters more than the
+- For this **5-person team** (see `TEAM_SPRINT_GUIDE.md`): **In Progress
+  max 4, Review max 3** — confirm at Sprint 1 planning and set on the
+  board view. (Solo draft used 1–2 / 2.) The rule matters more than the
   number: *never exceed the column limit; finish before starting.*
 - Blocked? Don't hide it: add the `blocked` label + a comment saying what
   you need, and swarm on the blocker instead of starting new work.
