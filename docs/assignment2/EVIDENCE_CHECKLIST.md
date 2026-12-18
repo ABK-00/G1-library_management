@@ -1,10 +1,21 @@
 # Assignment 2 — Evidence Checklist & Run Instructions
 
 **Status at 18 Dec 2026:** backlog/forecast/tracker ready; board has
-24 cards in Product Backlog + #25 in Ready, **no completed items yet**.
-The one-week board run and ≥5 completions must happen for real now —
-nothing in the PDF evidence is backdated or invented. Say in the
-submission *actual* run dates you worked.
+24 cards in Product Backlog + #25 in Ready, **no completed items yet,
+no coding done yet** (confirmed by SM). The one-week board run and
+≥5 completions must happen for real now — nothing in the PDF evidence
+is backdated or invented. Say in the submission *actual* run dates
+you worked.
+
+**Team:** SM `ABK-00` — Index **BC/ITS/24/016** (stamped on every PDF
+page) · `dion-codes` · `blessingpaintsil35-dev` ·
+`afriyie578119-coder` · `Penielboateng22`. Collaborator invitations
+(write) sent 18 Dec: `dion-codes` accepted/assigned #6–#8; other three
+pending acceptance — assignments apply on acceptance.
+**Run week (Week 1 / Sprint 1): Mon 21 – Fri 25 Dec 2026** (milestones
+re-dated: S1 due 25 Dec, S2 1 Jan, S3 8 Jan, S4/MVP 15 Jan; 25 Dec &
+1 Jan are holidays — velocity toward Worst case, log only real work
+days, demo on last working day if off).
 
 ## 1. Refine + estimate (Planning Poker record)
 
@@ -64,10 +75,10 @@ Product Backlog → Ready → In Progress → Review/Testing → Done.
    must show the limit + counts (GitHub warns when over limit).
 4. **Screenshot 3 (Fri):** cards in Done = movement evidence.
 5. **Every screenshot page in the PDF carries a header band:**
-   `GitHub: ABK-00 · Index No.: ______ · Library Management System`.
-   **Fill in your index number before generating the final PDF**
-   (replace every `__________`). Also keep your GitHub avatar/username
-   visible in the browser screenshot itself where possible.
+   `GitHub: ABK-00 · Index No.: BC/ITS/24/016 · Library Management System`
+   (already stamped on every page of the generated PDF). Also keep your
+   GitHub avatar/username visible in the browser screenshot itself
+   where possible.
 6. **Log dates same day** in `docs/flow-log.csv` whenever a card moves:
    `ready_date` (→Ready), `inprogress_date` (→In Progress),
    `review_date` (→Review), `done_date` (→Done). Then:

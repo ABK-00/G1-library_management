@@ -1,9 +1,17 @@
 # Team Working Agreement — 5 Members, Scrum Master Guide
 
 Team size: **5** (Scrum Master + 4 developers; the SM also contributes
-small stories). Project: Library Management System (issues #1–24,
+small stories). Project: Library Management System (issues #1–25,
 Sprints 1–4, 55 proposed points). Board:
 https://github.com/users/ABK-00/projects/2
+
+**Team (18 Dec 2026):** SM `ABK-00` (Index: BC/ITS/24/016) ·
+`dion-codes` (Backend Lead) · `blessingpaintsil35-dev` (Catalogue) ·
+`afriyie578119-coder` (Loans) · `Penielboateng22` (Frontend/QA).
+Role split by list order — swap in §2 table if strengths differ.
+Invitations sent 18 Dec: `dion-codes` is a collaborator (assigned
+#6–#8); the other three are **pending invitation acceptance** (write
+access) — their issue assignments (#10–#20) apply once accepted.
 
 ## 1. Roles (assign names once, rotate reviewer duties)
 

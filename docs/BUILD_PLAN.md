@@ -1,10 +1,14 @@
 # Build Plan — Library System: Timeline, Daily Scrum & Task Sharing
 
-Team codes: **M1 = You (Scrum Master + developer, @ABK-00)** ·
-M2 = Backend Lead (PHP/MySQL) · M3 = Catalogue dev · M4 = Loans dev ·
-M5 = Frontend/QA (Bootstrap/JS). Replace codes with names/GitHub
-usernames when confirmed; guardrail: **SM codes ~50–60% of capacity,
-never owns the critical-path story alone, and reviews ≤2 PRs at a time.**
+Team codes: **M1 = You (Scrum Master + developer, @ABK-00, Index:
+BC/ITS/24/016)** · M2 = @dion-codes (Backend Lead, PHP/MySQL) ·
+M3 = @blessingpaintsil35-dev (Catalogue) · M4 = @afriyie578119-coder
+(Loans) · M5 = @Penielboateng22 (Frontend/QA, Bootstrap/JS).
+Guardrail: **SM codes ~50–60% of capacity, never owns the
+critical-path story alone, and reviews ≤2 PRs at a time.**
+Assignments: M2 #6/#7/#8 · M3 #11/#17/#20 · M4 #10/#13/#18 ·
+M5 #12/#15/#16 · M1 #9/#14/#19/#25 (others apply once invitations
+are accepted — see TEAM_SPRINT_GUIDE.md).
 
 Board: https://github.com/users/ABK-00/projects/2 ·
 Stories #6–#20 each carry a *Build checklist (member/day)* section.
