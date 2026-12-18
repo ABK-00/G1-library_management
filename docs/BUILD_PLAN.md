@@ -126,8 +126,9 @@ retro (one improvement, owned, by next sprint).
 
 ## How it shows on the board
 
-Board view grouped by **Status** (Product Backlog → Ready → In
-Progress → Review/Testing → Done) with WIP 4/3; Table view filtered by
+Board view grouped by **Status** (**To Do → In
+Progress → Review → Done**, simplified 18 Dec — top of To Do =
+refined/Ready) with WIP In Progress 4 / Review 3; Table view filtered by
 **Sprint + Assignees** is your timeline/checklist view — sort by Sprint,
 then Assignee, and each card shows Priority, Story Points, labels and
 its *Build checklist (member/day)* in the issue body. Milestones

@@ -13,7 +13,7 @@
 
 $ErrorActionPreference = "Continue"
 $Owner = "ABK-00"
-$Repo  = "ABK-00/agile_methodology"
+$Repo  = "ABK-00/G1-library_management"
 $Title = "Team Product Backlog"
 
 Write-Host "== Checking project scope =="
@@ -57,17 +57,21 @@ if ($fieldNames -notcontains "Sprint") {
 }
 Write-Host "Fields now:"; gh project field-list $number --owner $Owner
 
-Write-Host "== Status options: Product Backlog, Ready, In Progress, Review / Testing, Done =="
+Write-Host "== Status options: To Do, In Progress, Review, Done =="
 try {
     $statusField = $fields.fields | Where-Object { $_.name -eq "Status" } | Select-Object -First 1
     if ($statusField) {
         $idByName = @{}
         if ($statusField.options) { foreach ($o in $statusField.options) { $idByName[$o.name] = $o.id } }
-        # Rename Todo -> Product Backlog (keeping its id preserves card values)
-        $pbIdPart = ""; if ($idByName["Todo"]) { $pbIdPart = "id:`"$($idByName["Todo"])`"," }
+        # Preserve ids across renames (Todo/Product Backlog -> To Do,
+        # Review / Testing -> Review) so existing card values survive.
+        $tdId = $idByName["To Do"]; if (-not $tdId) { $tdId = $idByName["Todo"] }; if (-not $tdId) { $tdId = $idByName["Product Backlog"] }
+        $rvId = $idByName["Review"]; if (-not $rvId) { $rvId = $idByName["Review / Testing"] }
+        $tdIdPart = ""; if ($tdId) { $tdIdPart = "id:`"$tdId`"," }
         $ipIdPart = ""; if ($idByName["In Progress"]) { $ipIdPart = "id:`"$($idByName["In Progress"])`"," }
+        $rvIdPart = ""; if ($rvId) { $rvIdPart = "id:`"$rvId`"," }
         $dnIdPart = ""; if ($idByName["Done"]) { $dnIdPart = "id:`"$($idByName["Done"])`"," }
-        $mut = 'mutation { updateProjectV2Field(input:{fieldId:"' + $statusField.id + '", singleSelectOptions:[{' + $pbIdPart + 'name:"Product Backlog",color:GRAY,description:""},{name:"Ready",color:BLUE,description:""},{' + $ipIdPart + 'name:"In Progress",color:YELLOW,description:""},{name:"Review / Testing",color:ORANGE,description:""},{' + $dnIdPart + 'name:"Done",color:PURPLE,description:""}]}) { projectV2Field { ... on ProjectV2SingleSelectField { name options { name } } } } }'
+        $mut = 'mutation { updateProjectV2Field(input:{fieldId:"' + $statusField.id + '", singleSelectOptions:[{' + $tdIdPart + 'name:"To Do",color:GRAY,description:""},{' + $ipIdPart + 'name:"In Progress",color:YELLOW,description:""},{' + $rvIdPart + 'name:"Review",color:ORANGE,description:""},{' + $dnIdPart + 'name:"Done",color:PURPLE,description:""}]}) { projectV2Field { ... on ProjectV2SingleSelectField { name options { name } } } } }'
         gh api graphql -f "query=$mut"
         Write-Host "Status options updated (fallback if this errored: set them in the UI, docs/BOARD_SETUP.md §1)"
     }
@@ -108,6 +112,6 @@ foreach ($issue in $issuesJson) {
 
 Write-Host ""
 Write-Host "DONE. Finish in the UI (docs/BOARD_SETUP.md §1):"
-Write-Host " 1. Board view grouped by Status; set WIP limits: In Progress = 2, Review / Testing = 2"
-Write-Host " 2. Workflows: issue closed -> Done; PR opened -> Review / Testing"
+Write-Host " 1. Board view grouped by Status; set WIP limits: In Progress = 4, Review = 3"
+Write-Host " 2. Workflows: issue closed -> Done; PR opened -> Review"
 Write-Host "Project: https://github.com/users/$Owner/projects/$number"

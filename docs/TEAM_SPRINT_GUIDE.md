@@ -17,7 +17,7 @@ access) — their issue assignments (#10–#20) apply once accepted.
 
 | Role | Owns | Avoids |
 |------|------|--------|
-| **Scrum Master (SM)** — board owner | Sprint planning/facilitation, Poker facilitation, daily check-in, grooming the top of Product Backlog, removing blockers, demo/retro, keeping Status/WIP truthful, tracking velocity | Assigning points alone, being the only reviewer, hoarding a big story |
+| **Scrum Master (SM)** — board owner | Sprint planning/facilitation, Poker facilitation, daily check-in, grooming the top of To Do (Ready end), removing blockers, demo/retro, keeping Status/WIP truthful, tracking velocity | Assigning points alone, being the only reviewer, hoarding a big story |
 | **Backend Lead** | PHP/PDO, database schema, auth/session/security patterns others copy | — |
 | **Developer ×3** | Stories end-to-end (PHP + Bootstrap page + JS), PRs | Working off-board (every task = an issue card) |
 
@@ -51,10 +51,10 @@ Agree these at Sprint 1 planning, then set them on the board:
 
 | Column | WIP limit | Rule |
 |--------|-----------|------|
-| Product Backlog | — | SM keeps top ~2 sprints refined/ordered |
+| To Do | — | SM keeps top ~1 sprint refined/ordered (top = Ready: DoR met, Poker-estimated) |
 | Ready | ≤ next sprint's committed cards (~6) | Only DoR-complete cards (AC, priority, Poker points, owner) |
 | In Progress | **Max 4** (one per developer) | Pull only when a slot frees; swarm blockers before starting |
-| Review / Testing | **Max 3** | Reviewer checks AC one-by-one; author fixes here, still counts as WIP |
+| Review | **Max 3** | Reviewer checks AC one-by-one; author fixes here, still counts as WIP |
 | Done | — | Demoed at Sprint Review; archive old cards weekly |
 
 ## 3. GitHub mechanics (do once, then every story)
@@ -74,7 +74,7 @@ Agree these at Sprint 1 planning, then set them on the board:
 
 | When | SM does | Team does |
 |------|---------|-----------|
-| **Mon — Planning (45 min)** | Present sprint goal + Ready queue; run Poker for unestimated Ready candidates (see §5); pull cards to In Progress up to WIP 4 as work starts | Confirm point consensus, owners, reviewers; commit only to ~measured capacity |
+| **Mon — Planning (45 min)** | Present sprint goal + ordered To Do queue; run Poker for unestimated top-of-To-Do candidates (see §5); pull cards to In Progress up to WIP 4 as work starts | Confirm point consensus, owners, reviewers; commit only to ~measured capacity |
 | **Tue–Thu — Daily (10 min)** | Check board live: WIP counts, stale cards (no movement 2 days), blocked labels; chase reviewers by name | Yesterday / today / blockers. Finish or unblock before starting new cards |
 | **Wed/Thu — Refinement (30 min)** | Bring next unrefined stories; Poker them; update estimates/labels/board fields from consensus | Clarify AC, split anything >5 (8 = discuss/split) |
 | **Fri — Review (30 min)** | Demo only Done cards; record **velocity = Done points this sprint**; roll unfinished back to Ready/Backlog (points don't count) | Members demo their own work; rotate presenter |

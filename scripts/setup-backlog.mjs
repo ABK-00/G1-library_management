@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Create labels, milestones and draft backlog issues on ABK-00/agile_methodology.
+// Create labels, milestones and draft backlog issues on ABK-00/G1-library_management.
 // Idempotent: labels use --force; existing milestone/issue titles are skipped.
 // All stories/points are PROPOSED drafts pending refinement + Planning Poker
 // (see docs/PRODUCT_BACKLOG.md). Usage: node scripts/setup-backlog.mjs  (needs gh, repo scope)
@@ -8,7 +8,7 @@ import { writeFileSync, unlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const REPO = "ABK-00/agile_methodology", OWNER = "ABK-00";
+const REPO = "ABK-00/G1-library_management", OWNER = "ABK-00";
 const run = (args) => execFileSync("gh", args, { encoding: "utf8" });
 const tryRun = (args) => { try { return run(args); } catch (e) { return (e.stdout||"") + ""; } };
 

@@ -17,27 +17,26 @@ This repository is the team's workspace for backlog planning, Scrum tracking, es
 5. Refine stories with the whole team before assigning estimates.
 6. Assign priority and owner only after the team agrees.
 7. Estimate story points using Planning Poker; record the team's final consensus in each issue.
-8. Move selected stories into Ready only when they meet the Definition of Ready.
+8. Move selected stories to the top of To Do (Ready) only when they meet the Definition of Ready, and pull to In Progress only with a free WIP slot.
 
 ## 2. Recommended board columns
 
-Use a Board view grouped by the **Status** field:
+Use a Board view grouped by the **Status** field. **This team's board uses 4 columns (simplified 18 Dec 2026 for clearer visualisation):**
 
 | Status | Purpose | WIP guidance |
 |---|---|---|
-| Product Backlog | All known ideas and unrefined work | No limit |
-| Ready | Refined work selected as ready for a sprint | Keep a manageable queue |
-| In Progress | Work actively being developed | **Maximum 2 cards** |
-| Review / Testing | Work awaiting review or verification | **Maximum 2 cards** |
+| To Do | All not-started work, ordered by priority (top = refined/Ready) | No limit |
+| In Progress | Work actively being developed | **Maximum 4 cards** (one per developer) |
+| Review | Work awaiting review or verification | **Maximum 3 cards** |
 | Done | Meets acceptance criteria and Definition of Done | No limit |
 
-WIP limits are team policies. Check In Progress and Review / Testing counts during daily check-ins. Do not pull more work into a full column. If blocked, make the blocker visible and help finish existing work before starting another item.
+WIP limits are team policies. Check In Progress and Review counts during daily check-ins. Do not pull more work into a full column. If blocked, make the blocker visible and help finish existing work before starting another item.
 
 ## 3. Recommended Project fields
 
 Create these fields in GitHub Projects:
 
-- **Status** — single select: Product Backlog, Ready, In Progress, Review / Testing, Done.
+- **Status** — single select: To Do, In Progress, Review, Done (To Do = ordered backlog; top cards are Definition-of-Ready refined).
 - **Priority** — single select: P0 (Critical), P1 (High), P2 (Medium), P3 (Low).
 - **Story Points** — number; use the team's agreed Planning Poker scale.
 - **Iteration** — iteration field if working in time-boxed sprints.

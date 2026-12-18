@@ -6,7 +6,7 @@
 > *proposals* to validate at refinement/Planning Poker — see README.
 > Owner: `@ABK-00`. All 24 items are on the
 > [Team Product Backlog board](https://github.com/users/ABK-00/projects/2),
-> Status = Product Backlog, with Priority / Story Points / Sprint set.
+> Status = To Do (all 25 cards, 18 Dec), with Priority / Story Points / Sprint set.
 
 ## Domain rules (assumptions to confirm with the team/librarian)
 

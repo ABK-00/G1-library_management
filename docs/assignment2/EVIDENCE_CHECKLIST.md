@@ -1,7 +1,7 @@
 # Assignment 2 — Evidence Checklist & Run Instructions
 
 **Status at 18 Dec 2026:** backlog/forecast/tracker ready; board has
-24 cards in Product Backlog + #25 in Ready, **no completed items yet,
+25 cards in To Do, **no completed items yet,
 no coding done yet** (confirmed by SM). The one-week board run and
 ≥5 completions must happen for real now — nothing in the PDF evidence
 is backdated or invented. Say in the submission *actual* run dates
@@ -65,11 +65,11 @@ dates are only illustrative counts of consecutive sprint weeks.
 Pick **one real week** (e.g. Mon–Fri of your Sprint 1; update milestone
 dates to match — do not reuse stale Dec/Jan dates if you start later).
 Board: https://github.com/users/ABK-00/projects/2 — Status columns
-Product Backlog → Ready → In Progress → Review/Testing → Done.
+To Do → In Progress → Review → Done (simplified 18 Dec: To Do merged Product Backlog+Ready; top of To Do = Ready).
 
 1. **Set WIP limits in the UI** (API can't): Board view → `…` view
-   settings → column limits **In Progress = 4, Review/Testing = 3**.
-2. **Screenshot 1 (Mon):** board just after planning — Ready queue,
+   settings → column limits **In Progress = 4, Review = 3**.
+2. **Screenshot 1 (Mon):** board just after planning — ordered To Do queue,
    WIP limit visible if column set.
 3. **Screenshot 2 (mid-week):** cards in In Progress/Review; screenshot
    must show the limit + counts (GitHub warns when over limit).
@@ -87,9 +87,10 @@ Product Backlog → Ready → In Progress → Review/Testing → Done.
 ## 4. Cycle / lead definitions (use exactly these in the analysis)
 
 - **Cycle time** = `done_date − inprogress_date` (started → finished).
-- **Lead time** = `done_date − ready_date` (committed → finished);
-  if Ready wasn't logged, script falls back to issue `created_at` and
-  labels it "Created" — prefer logging Ready properly.
+- **Lead time** = `done_date − ready_date` (committed from To Do → finished;
+  `ready_date` in flow-log.csv = date the card was committed/pulled for the
+  sprint). If not logged, script falls back to issue `created_at` and
+  labels it "Created" — prefer logging the commit date properly.
 - Calendar days, per completed item; report average cycle + average
   lead over the ≥5 Done items, plus the bar chart (`flow-chart.svg`).
 - Small n warning: with 5 items an average is indicative only — say so.
