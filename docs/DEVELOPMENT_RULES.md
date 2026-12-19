@@ -30,11 +30,18 @@ https://github.com/users/ABK-00/projects/2
    "CONFLICTING / unable to merge": sync with the base
    (`git merge <base>` or rebase), fix, re-test, push again. **Do not
    send the PR to Slack while it has conflicts.**
-3. Open the PR (base → your branch) with:
+3. Open the PR (base → your branch) with a **proper description**
+   (template: `.github/pull_request_template.md` — GitHub pre-fills it):
    - Title: `feat(#<issue>): <short outcome>`
-   - Body: **What changed · How to test · Closes/Part-of #issue ·
-     screenshots if UI changed**
+   - Body sections are **mandatory**: **Summary** (what/why +
+     Closes/Part-of #issue) · **Base branch & merge order** ·
+     **How to test** (exact steps/URL/test account) ·
+     **Acceptance criteria** checklist (tick only what you verified) ·
+     **Screenshots** for UI changes · **Conflicts & checks**
+     (conflicts none, no secrets, lint/tests pass) · **Reviewer**
    - Reviewer assigned = a teammate who is **not** the author.
+   - A one-line PR body is not acceptable — fill every section or
+     write "N/A" with a reason.
 4. Move the board card **In Progress → Review** when the PR is opened.
 
 ## 4. Slack #pr_review — only after step 3 is clean
