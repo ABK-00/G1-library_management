@@ -1,7 +1,7 @@
 # Assignment 2 — Evidence Checklist & Run Instructions
 
 **Status at 18 Dec 2026:** backlog/forecast/tracker ready; board has
-25 cards in To Do, **no completed items yet,
+23 cards in To Do, #6 In Progress, #25 in Review (moved/logged 19 Dec 2026), **no completed items yet,
 no coding done yet** (confirmed by SM). The one-week board run and
 ≥5 completions must happen for real now — nothing in the PDF evidence
 is backdated or invented. Say in the submission *actual* run dates

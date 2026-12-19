@@ -67,7 +67,7 @@
   {
     "number": 6,
     "title": "[TASK] Set up PHP project structure, Bootstrap layout & database config",
-    "status": "To Do",
+    "status": "In Progress",
     "priority": "P1",
     "points": 3,
     "sprint": "Sprint 1",
@@ -314,7 +314,7 @@
   {
     "number": 25,
     "title": "[TASK] Requirements gathering, scope & loan-rules sign-off (Phase 0)",
-    "status": "To Do",
+    "status": "Review",
     "priority": "P0",
     "points": "",
     "sprint": "Sprint 1",

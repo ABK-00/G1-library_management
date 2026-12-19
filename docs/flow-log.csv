@@ -1,10 +1,10 @@
-number,title,sprint,points,created_at,ready_date,inprogress_date,review_date,done_date,notes
+"number","title","sprint","points","created_at","ready_date","inprogress_date","review_date","done_date","notes"
 "1","[EPIC] Foundation & PHP project setup","Backlog","","2026-12-14T14:53:34Z","","","","",""
 "2","[EPIC] User accounts & roles (Librarian & Member)","Backlog","","2026-12-14T14:53:39Z","","","","",""
 "3","[EPIC] Catalogue, members & loans","Backlog","","2026-12-14T14:53:45Z","","","","",""
 "4","[EPIC] Dashboard, reminders & member self-service","Backlog","","2026-12-14T14:53:50Z","","","","",""
 "5","[EPIC] Quality, security & MVP release","Backlog","","2026-12-14T14:53:56Z","","","","",""
-"6","[TASK] Set up PHP project structure, Bootstrap layout & database config","Sprint 1","3","2026-12-14T14:54:01Z","","","","",""
+"6","[TASK] Set up PHP project structure, Bootstrap layout & database config","Sprint 1","3","2026-12-14T14:54:01Z","2026-12-19","2026-12-19","","","Pulled to In Progress (Sprint 1 Week 1), logged 19 Dec 2026"
 "7","Register Member & Librarian accounts","Sprint 1","5","2026-12-14T14:54:06Z","","","","",""
 "8","Log in / log out with role-based sessions (Librarian & Member)","Sprint 1","3","2026-12-14T14:54:11Z","","","","",""
 "9","[SPIKE] Evaluate due-date reminder options","Sprint 1","1","2026-12-14T14:54:16Z","","","","",""
@@ -23,4 +23,4 @@ number,title,sprint,points,created_at,ready_date,inprogress_date,review_date,don
 "22","Dark mode theme","Backlog","5","2026-12-14T14:55:31Z","","","","",""
 "23","Advanced catalogue filters & member reading list","Backlog","8","2026-12-14T14:55:36Z","","","","",""
 "24","Loan history & audit trail","Backlog","5","2026-12-14T14:55:42Z","","","","",""
-"25","[TASK] Requirements gathering, scope & loan-rules sign-off (Phase 0)","Sprint 1","","2026-12-15T01:45:22Z","","","","",""
+"25","[TASK] Requirements gathering, scope & loan-rules sign-off (Phase 0)","Sprint 1","","2026-12-15T01:45:22Z","2026-12-15","","2026-12-19","","Requirements workshop done; To Do -> Review 19 Dec 2026 (no separate In Progress stop recorded)"
