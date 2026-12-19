@@ -67,7 +67,7 @@
   {
     "number": 6,
     "title": "[TASK] Set up PHP project structure, Bootstrap layout & database config",
-    "status": "In Progress",
+    "status": "Done",
     "priority": "P1",
     "points": 3,
     "sprint": "Sprint 1",
@@ -93,7 +93,7 @@
   {
     "number": 8,
     "title": "Log in / log out with role-based sessions (Librarian & Member)",
-    "status": "To Do",
+    "status": "Review",
     "priority": "P0",
     "points": 3,
     "sprint": "Sprint 1",
@@ -106,7 +106,7 @@
   {
     "number": 9,
     "title": "[SPIKE] Evaluate due-date reminder options",
-    "status": "To Do",
+    "status": "Done",
     "priority": "P2",
     "points": 1,
     "sprint": "Sprint 1",
@@ -171,7 +171,7 @@
   {
     "number": 14,
     "title": "Reset forgotten password",
-    "status": "To Do",
+    "status": "Review",
     "priority": "P1",
     "points": 3,
     "sprint": "Sprint 3",
