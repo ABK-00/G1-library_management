@@ -47,7 +47,7 @@ else {
 }
 // simple SVG bar chart (cycle vs lead per completed item)
 const W = 720, H = 260, maxV = Math.max(1, ...done.map(r => Math.max(r.cycle, r.lead)));
-let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>text{font-family:sans-serif;font-size:12px}</style><text x="10" y="20" font-size="15" font-weight="bold">Cycle time (In Progress → Done) vs Lead time (Ready → Done), days</text>`;
+let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><style>text{font-family:sans-serif;font-size:12px}</style><text x="10" y="20" font-size="15" font-weight="bold">Cycle time (In Progress → Done) vs Lead time (Committed from To Do → Done), days</text>`;
 if (!done.length) svg += `<text x="10" y="60">No completed items yet — log movement dates in docs/flow-log.csv.</text>`;
 done.forEach((r, i) => {
   const y = 45 + i * 34, bw = (W - 260) / maxV;
