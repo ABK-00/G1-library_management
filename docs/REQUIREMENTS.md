@@ -121,3 +121,11 @@ multi-branch libraries, member-to-member features.
 FR1→Epic #2/Epic accounts · FR2–FR4→Epic #3 · FR5→Epic #4 ·
 FR6–FR7→Epic #5; stories #6–#20 (Sprints 1–4, 55 pts), backlog #21–#24.
 Acceptance criteria per story live on each GitHub issue.
+
+## Appendix — Phase 0 workshop record (#25)
+- Date: 19 Dec 2026
+- Facilitator: ABK-00 (Scrum Master)
+- Attendees: [OPEN FILE + REPLACE with members present]
+- Decisions adopted (pending librarian confirmation): loan period 14 days; fine/day configurable in settings (#10); max active loans/member 3 (assumption Q3); librarian-assisted password reset for MVP, email deferred (#9).
+- Scope confirmed: MVP = Sprints 1-4 (55 pts); backlog = #21-#24.
+- Output: this REQUIREMENTS.md + docs/DEVELOPMENT_RULES.md; estimates to be re-confirmed by whole-team Planning Poker.
