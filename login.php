@@ -2,9 +2,11 @@
 $pageTitle = 'Login';
 require __DIR__ . '/config/config.php';
 require __DIR__ . '/auth/session.php';
+require __DIR__ . '/auth/csrf.php';
 
 $error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+verify_csrf();
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
@@ -31,6 +33,7 @@ require __DIR__ . '/layout/header.php';
 <h2 class="card-title mb-3">Login</h2>
 <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 <form method="post" novalidate>
+<?= csrf_field() ?>
   <div class="mb-3"><label class="form-label">Email</label>
   <input class="form-control" type="email" name="email" required></div>
   <div class="mb-3"><label class="form-label">Password</label>
