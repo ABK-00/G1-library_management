@@ -2,6 +2,7 @@
 $pageTitle = 'Reset password';
 require __DIR__ . '/config/config.php';
 require __DIR__ . '/auth/session.php';
+require __DIR__ . '/auth/csrf.php';
 
 $token = $_GET['token'] ?? '';
 $error = ''; $done = false; $valid = false; $resetId = null;
@@ -12,6 +13,7 @@ if ($token !== '') {
     if ($row) { $valid = true; $resetId = (int)$row['id']; $userId = (int)$row['user_id']; }
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $valid) {
+verify_csrf();
     $new = $_POST['password'] ?? ''; $confirm = $_POST['confirm'] ?? '';
     if (strlen($new) < 8) { $error = 'Password must be at least 8 characters.'; }
     elseif ($new !== $confirm) { $error = 'Passwords do not match.'; }
@@ -32,6 +34,7 @@ require __DIR__ . '/layout/header.php';
 <?php else: ?>
   <?php if ($error): ?><div class="alert alert-danger"><?= htmlspecialchars($error) ?></div><?php endif; ?>
   <form method="post" class="col-md-5" novalidate>
+<?= csrf_field() ?>
     <div class="mb-3"><label class="form-label">New password</label>
     <input class="form-control" type="password" name="password" required></div>
     <div class="mb-3"><label class="form-label">Confirm password</label>
