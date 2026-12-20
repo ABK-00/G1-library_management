@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
     $address = trim($_POST['address'] ?? '');
-    $role = $_POST['role'] ?? 'member';
+    $role = 'member';
     $password = $_POST['password'] ?? '';
     $confirmPassword = $_POST['confirm_password'] ?? '';
 
@@ -28,9 +28,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Enter a valid email address.';
     }
 
-    if (!in_array($role, ['member', 'librarian'], true)) {
-        $errors[] = 'Select a valid account type.';
-    }
 
     if (strlen($password) < 6) {
         $errors[] = 'Password must be at least 6 characters.';
@@ -107,13 +104,6 @@ require_once __DIR__ . '/layout/header.php';
         <textarea name="address" class="form-control"><?= htmlspecialchars($address) ?></textarea>
     </div>
 
-    <div class="mb-3">
-        <label class="form-label">Account Type</label>
-        <select name="role" class="form-select">
-            <option value="member" <?= $role === 'member' ? 'selected' : '' ?>>Member</option>
-            <option value="librarian" <?= $role === 'librarian' ? 'selected' : '' ?>>Librarian</option>
-        </select>
-    </div>
 
     <div class="mb-3">
         <label class="form-label">Password</label>
