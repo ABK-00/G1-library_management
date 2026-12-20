@@ -93,7 +93,7 @@
   {
     "number": 8,
     "title": "Log in / log out with role-based sessions (Librarian & Member)",
-    "status": "Review",
+    "status": "In Progress",
     "priority": "P0",
     "points": 3,
     "sprint": "Sprint 1",
@@ -145,7 +145,7 @@
   {
     "number": 12,
     "title": "Browse, search & filter the catalogue",
-    "status": "To Do",
+    "status": "Review",
     "priority": "P0",
     "points": 5,
     "sprint": "Sprint 2",
@@ -314,7 +314,7 @@
   {
     "number": 25,
     "title": "[TASK] Requirements gathering, scope & loan-rules sign-off (Phase 0)",
-    "status": "Review",
+    "status": "Done",
     "priority": "P0",
     "points": "",
     "sprint": "Sprint 1",
