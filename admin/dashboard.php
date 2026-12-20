@@ -12,6 +12,7 @@ require __DIR__ . '/../layout/header.php';
 ?>
 <h1 class="mb-4">Dashboard</h1>
 <p>Welcome, <?= htmlspecialchars($_SESSION['full_name'] ?? 'Librarian') ?></p>
+<p><a class="btn btn-success" href="export-catalogue.php">Export catalogue CSV</a></p>
 <div class="row g-3">
   <div class="col-md-4"><div class="card"><div class="card-body">
     <h5>Book titles</h5><p class="display-6"><?= $totalBooks ?></p>
