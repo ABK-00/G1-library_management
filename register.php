@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/auth/csrf.php';
 
 $pageTitle = 'Register';
 $errors = [];
@@ -12,6 +13,7 @@ $address = '';
 $role = 'member';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+verify_csrf();
     $fullName = trim($_POST['full_name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
@@ -81,6 +83,7 @@ require_once __DIR__ . '/layout/header.php';
 <?php endforeach; ?>
 
 <form method="post" class="col-md-6">
+<?= csrf_field() ?>
     <div class="mb-3">
         <label class="form-label">Full Name</label>
         <input type="text" name="full_name" class="form-control"
