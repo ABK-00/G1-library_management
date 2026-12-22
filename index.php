@@ -41,21 +41,35 @@ require __DIR__ . '/layout/header.php';
   <p class="lead"><?= $totalBooks ?> book title(s) in catalogue</p>
 </div>
 
-<form method="get" class="row g-2 mb-4">
-  <div class="col-md-6"><input class="form-control" name="q" placeholder="Search title, author or ISBN" value="<?= htmlspecialchars($q) ?>"></div>
-  <div class="col-md-3"><select class="form-select" name="category">
-    <option value="">All categories</option>
-    <?php foreach ($categories as $c): ?>
-      <option value="<?= htmlspecialchars($c) ?>" <?= $c === $category ? 'selected' : '' ?>><?= htmlspecialchars($c) ?></option>
-    <?php endforeach; ?>
-  </select></div>
-  <div class="col-md-3"><button class="btn btn-primary" type="submit">Search</button>
-  <a class="btn btn-outline-secondary" href="index.php">Clear</a></div>
+<form method="get" class="row g-2 mb-4" role="search">
+  <div class="col-md-6">
+    <label class="visually-hidden" for="catalogue-search">Search catalogue</label>
+    <input class="form-control" id="catalogue-search" type="search" name="q" placeholder="Search title, author or ISBN" value="<?= htmlspecialchars($q) ?>">
+  </div>
+  <div class="col-md-3">
+    <label class="visually-hidden" for="catalogue-category">Category</label>
+    <select class="form-select" id="catalogue-category" name="category">
+      <option value="">All categories</option>
+      <?php foreach ($categories as $c): ?>
+        <option value="<?= htmlspecialchars($c) ?>" <?= $c === $category ? 'selected' : '' ?>><?= htmlspecialchars($c) ?></option>
+      <?php endforeach; ?>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <button class="btn btn-primary" type="submit">Search</button>
+    <a class="btn btn-outline-secondary" href="index.php">Clear</a>
+  </div>
 </form>
 
 <?php if (!$books): ?>
-  <div class="alert alert-info">No books found. <a href="index.php">Clear search</a></div>
-<?php else: ?>
+  <div class="alert alert-info" role="status">
+    <?php if ($totalBooks === 0): ?>
+      No books are in the catalogue yet.
+    <?php else: ?>
+      No books match your search. <a href="index.php">Clear search</a>
+    <?php endif; ?>
+  </div>
+  <?php else: ?>
 <div class="row g-3">
 <?php foreach ($books as $b): ?>
   <div class="col-md-4"><div class="card h-100"><div class="card-body">

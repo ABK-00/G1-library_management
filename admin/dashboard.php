@@ -14,10 +14,11 @@ require __DIR__ . '/../layout/header.php';
 ?>
 <h1 class="mb-4">Dashboard</h1>
 <p>Welcome, <?= htmlspecialchars($_SESSION['full_name'] ?? 'Librarian') ?></p>
-<div class="row g-3 mb-4">
+
 <p><a class="btn btn-success" href="export-catalogue.php">Export catalogue CSV</a></p>
 <p><a class="btn btn-outline-success" href="export-loans.php">Export loans CSV</a></p>
-<div class="row g-3">
+
+<div class="row g-3 mb-4">
   <div class="col-md-4"><div class="card"><div class="card-body">
     <h5>Book titles</h5><p class="display-6"><?= $totalBooks ?></p>
   </div></div></div>
@@ -32,18 +33,18 @@ require __DIR__ . '/../layout/header.php';
 <div class="row g-3">
   <div class="col-md-6"><div class="card"><div class="card-body">
     <h5>Overdue loans</h5>
-    <?php if (!$overdue): ?><p class="text-muted mb-0">No overdue loans.</p>
+    <?php if (!$overdue): ?><p class="text-muted mb-0" role="status">No overdue loans.</p>
     <?php else: ?><ul class="list-group list-group-flush">
       <?php foreach ($overdue as $o): ?>
-      <li class="list-group-item"><?= htmlspecialchars($o['title']) ?> — <?= htmlspecialchars($o['full_name']) ?> (due <?= htmlspecialchars($o['due_at']) ?>)</li>
+      <li class="list-group-item"><?= htmlspecialchars($o['title']) ?> - <?= htmlspecialchars($o['full_name']) ?> (due <?= htmlspecialchars($o['due_at']) ?>)</li>
       <?php endforeach; ?></ul><?php endif; ?>
   </div></div></div>
   <div class="col-md-6"><div class="card"><div class="card-body">
     <h5>Recent loans / returns</h5>
-    <?php if (!$recent): ?><p class="text-muted mb-0">No loans yet.</p>
+    <?php if (!$recent): ?><p class="text-muted mb-0" role="status">No loans yet.</p>
     <?php else: ?><ul class="list-group list-group-flush">
       <?php foreach ($recent as $r): ?>
-      <li class="list-group-item"><?= htmlspecialchars($r['title']) ?> — <?= htmlspecialchars($r['full_name']) ?>
+      <li class="list-group-item"><?= htmlspecialchars($r['title']) ?> - <?= htmlspecialchars($r['full_name']) ?>
         (<?= $r['returned_at'] ? 'returned ' . htmlspecialchars($r['returned_at']) : 'borrowed ' . htmlspecialchars($r['borrowed_at']) ?>)</li>
       <?php endforeach; ?></ul><?php endif; ?>
   </div></div></div>
