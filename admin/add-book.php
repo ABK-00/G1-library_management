@@ -41,21 +41,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require __DIR__ . '/../layout/header.php';
 ?>
 <h1 class="mb-4">Add Book</h1>
-<?php if ($success): ?><div class="alert alert-success"><?= htmlspecialchars($success) ?></div><?php endif; ?>
+<?php if ($success): ?><div class="alert alert-success" role="status"><?= htmlspecialchars($success) ?></div><?php endif; ?>
+<p class="text-muted">Fields marked <span class="text-danger" aria-hidden="true">*</span> are required.</p>
 <form method="post" novalidate class="card p-3">
 <?php foreach (['title'=>'Title','author'=>'Author','isbn'=>'ISBN','category'=>'Category'] as $name=>$label): ?>
+  <?php $required = in_array($name, ['title', 'author'], true); ?>
   <div class="mb-3">
-    <label class="form-label" for="<?= $name ?>"><?= $label ?></label>
-    <input class="form-control" id="<?= $name ?>" name="<?= $name ?>"
-      value="<?= htmlspecialchars($old[$name]) ?>">
-    <?php if (!empty($errors[$name])): ?><div class="text-danger"><?= htmlspecialchars($errors[$name]) ?></div><?php endif; ?>
+    <label class="form-label" for="<?= $name ?>"><?= $label ?><?php if ($required): ?> <span class="text-danger" aria-hidden="true">*</span><?php endif; ?></label>
+    <input class="form-control<?= !empty($errors[$name]) ? ' is-invalid' : '' ?>" id="<?= $name ?>" name="<?= $name ?>"
+      value="<?= htmlspecialchars($old[$name]) ?>"
+      <?= $required ? 'required aria-required="true"' : '' ?>
+      <?= !empty($errors[$name]) ? 'aria-invalid="true" aria-describedby="' . $name . '-error"' : '' ?>>
+    <?php if (!empty($errors[$name])): ?><div class="invalid-feedback d-block" id="<?= $name ?>-error" role="alert"><?= htmlspecialchars($errors[$name]) ?></div><?php endif; ?>
   </div>
 <?php endforeach; ?>
   <div class="mb-3">
-    <label class="form-label" for="total_copies">Total copies</label>
-    <input class="form-control" type="number" min="1" id="total_copies" name="total_copies"
-      value="<?= htmlspecialchars($old['total_copies']) ?>">
-    <?php if (!empty($errors['total_copies'])): ?><div class="text-danger"><?= htmlspecialchars($errors['total_copies']) ?></div><?php endif; ?>
+    <label class="form-label" for="total_copies">Total copies <span class="text-danger" aria-hidden="true">*</span></label>
+    <input class="form-control<?= !empty($errors['total_copies']) ? ' is-invalid' : '' ?>" type="number" min="1" id="total_copies" name="total_copies"
+      value="<?= htmlspecialchars($old['total_copies']) ?>" required aria-required="true"
+      <?= !empty($errors['total_copies']) ? 'aria-invalid="true" aria-describedby="total_copies-error"' : '' ?>>
+    <?php if (!empty($errors['total_copies'])): ?><div class="invalid-feedback d-block" id="total_copies-error" role="alert"><?= htmlspecialchars($errors['total_copies']) ?></div><?php endif; ?>
   </div>
   <button class="btn btn-primary" type="submit">Add book</button>
 </form>

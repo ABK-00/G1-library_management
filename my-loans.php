@@ -17,11 +17,23 @@ require __DIR__ . '/layout/header.php';
 ?>
 <h1 class="mb-4">My Loans</h1>
 <?php if (!$loans): ?>
-  <div class="alert alert-info">You have no loans yet. <a href="index.php">Browse the catalogue</a></div>
+  <div class="alert alert-info" role="status">
+    You have no loans yet. <a href="index.php">Browse the catalogue</a>
+  </div>
 <?php else: ?>
-<div class="table-responsive"><table class="table table-striped">
-<thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th>Fine</th></tr></thead>
-<tbody>
+<div class="table-responsive">
+  <table class="table table-striped">
+    <caption class="visually-hidden">Your borrowed books, due dates, status and fines</caption>
+    <thead>
+      <tr>
+        <th scope="col">Book</th>
+        <th scope="col">Borrowed</th>
+        <th scope="col">Due</th>
+        <th scope="col">Status</th>
+        <th scope="col">Fine</th>
+      </tr>
+    </thead>
+    <tbody>
 <?php foreach ($loans as $l): ?>
 <tr>
   <td><?= htmlspecialchars($l['title']) ?><br><small class="text-muted"><?= htmlspecialchars($l['author']) ?></small></td>
