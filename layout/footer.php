@@ -1,6 +1,6 @@
 </main>
 <footer class="border-top py-3 mt-4">
-  <div class="container text-center text-muted small">
+  <div class="container text-center small">
     Library Management System &copy; <?= date('Y') ?>
   </div>
 </footer>
