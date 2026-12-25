@@ -112,3 +112,13 @@ Record actual dates as work happens. Do not invent historical activity or measur
 ## 10. User story template
 
 Use the issue template in `.github/ISSUE_TEMPLATE/user-story.yml` for each agreed story.
+
+## Release checklist (#19)
+
+- [ ] Fresh-clone test: clone → set `.env` → `mysql -u root < sql/schema.sql` → optional `sql/seed-books.sql` → site loads
+- [ ] Journey test as librarian: login → dashboard → add book → issue loan → return (fine) → overdue shows → exports download
+- [ ] Journey test as member: register → login → profile → My Loans → catalogue search/filter
+- [ ] Security spot-check: prepared statements only, CSRF on all POST forms, no secrets in repo (`.env` ignored)
+- [ ] Production deploy: copy app + import schema on host, set production `.env`, smoke-test the 5 journeys above
+- [ ] Tag release from the deployed build: `git tag v0.1 && git push origin v0.1`
+- [ ] Fill in deployed URL above + team index numbers (Assignment 3)
