@@ -30,5 +30,5 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    die('DB connection failed: ' . $e->getMessage());
+    die('Database connection failed. Check server settings.');
 }
