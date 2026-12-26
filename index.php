@@ -81,6 +81,10 @@ require __DIR__ . '/layout/header.php';
     <?php else: ?>
       <span class="badge bg-dark">On loan</span>
     <?php endif; ?>
+        <?php if ($role === 'librarian' && (int)$b['available_copies'] > 0): ?>
+      <div class="mt-3">
+        <a class="btn btn-sm btn-primary" href="admin/issue-loan.php?book_id=<?= (int)$b['id'] ?>">Issue</a>      </div>
+    <?php endif; ?>
   </div></div></div>
 <?php endforeach; ?>
 </div>
