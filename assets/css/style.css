@@ -1,2 +1,5 @@
-body { background:#f8f9fa; }
 .book-badge { font-size:.85rem; }
+/* Dark mode: theme lives on <html data-bs-theme="dark"> */
+html[data-bs-theme="dark"] body { background-color:#212529; color:#dee2e6; }
+html[data-bs-theme="dark"] footer { color:#adb5bd !important; border-top-color:#495057 !important; }
+html[data-bs-theme="dark"] .bg-white { background-color:#2b3035 !important; color:#dee2e6; }
