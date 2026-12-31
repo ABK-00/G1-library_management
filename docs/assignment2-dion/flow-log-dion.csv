@@ -1,0 +1,6 @@
+issue,title,points,created,closed,lead_days,status
+14,Member registration form,5,2026-12-14,2026-12-23,9,closed
+18,Search and filter books,3,2026-12-14,2026-12-23,9,closed
+19,Overdue fines calculation,5,2026-12-14,2026-12-26,12,closed
+13,Issue a loan,8,2026-12-14,,,open
+16,Validation and error handling,5,2026-12-14,,,open
