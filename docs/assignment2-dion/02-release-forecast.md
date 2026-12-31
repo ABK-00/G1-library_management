@@ -2,13 +2,15 @@
 
 MVP scope is #6 to #20, total 55 story points.
 
- Sprint  Issues  Points 
+
+| Sprint | Issues | Points |
 | --- | --- | --- |
 | Sprint 1 | #6, #7, #8, #9, #25 | 12 |
 | Sprint 2 | #10, #11, #12 | 13 |
 | Sprint 3 | #13, #14, #16, #20 | 14 |
 | Sprint 4 | #15, #17, #18, #19 | 16 |
 | Backlog | #1 to #5 epics, #21, #22, #23, #24 | 26 |
+
 
 Stated capacity is about 13 points per 1-week sprint, so Sprint 3 and especially Sprint 4 are over capacity. Plan was optimistic.
 
