@@ -1,7 +1,5 @@
 # 2. Release Forecast
 
-Gideon Bosomtwe, BC/ITS/24/149
-
 MVP scope is #6 to #20, total 55 story points.
 
  Sprint  Issues  Points 
