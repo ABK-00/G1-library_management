@@ -4,11 +4,11 @@ Board is Team Project Backlog, Project #2, created 14 Dec 2026 with 25 cards. Co
 
 WIP limits: In Progress max 4, Review max 3, To Do and Done no limit. Pull rule: do not start a 5th In Progress card, help finish or unblock existing work first. Assignment alone is not started, card moves to In Progress only when work begins and a WIP slot is free. PR opened moves card to Review, PR merged or issue closed moves card to Done.
 
-![Board table view](board-screenshots/image1.png)
+![Board table view](board-screenshot/image1.png)
 
 Figure 1: Team board table view showing Title, Assignees, Status and Linked pull requests.
 
-![Board columns view](board-screenshots/image2.png)
+![Board columns view](board-screenshot/image2.png)
 
 Figure 2: Team board columns To Do, In Progress, Review, Done. At setup, cards were in To Do.
 
