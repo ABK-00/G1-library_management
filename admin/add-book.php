@@ -2,6 +2,7 @@
 $pageTitle = 'Add Book';
 require __DIR__ . '/../config/config.php';
 require __DIR__ . '/../auth/session.php';
+require __DIR__ . '/../auth/csrf.php';
 require_role('librarian');
 
 $errors = [];
@@ -9,6 +10,7 @@ $success = '';
 $old = ['title'=>'','author'=>'','isbn'=>'','category'=>'','total_copies'=>''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verify_csrf();
     foreach ($old as $k => $v) $old[$k] = trim($_POST[$k] ?? '');
     if ($old['title'] === '') $errors['title'] = 'Title is required.';
     if ($old['author'] === '') $errors['author'] = 'Author is required.';
@@ -44,6 +46,7 @@ require __DIR__ . '/../layout/header.php';
 <?php if ($success): ?><div class="alert alert-success" role="status"><?= htmlspecialchars($success) ?></div><?php endif; ?>
 <p class="text-muted">Fields marked <span class="text-danger" aria-hidden="true">*</span> are required.</p>
 <form method="post" novalidate class="card p-3">
+  <?= csrf_field() ?>
 <?php foreach (['title'=>'Title','author'=>'Author','isbn'=>'ISBN','category'=>'Category'] as $name=>$label): ?>
   <?php $required = in_array($name, ['title', 'author'], true); ?>
   <div class="mb-3">
