@@ -24,6 +24,9 @@ $role = $_SESSION['role'] ?? null;
         <li class="nav-item"><a class="nav-link" href="/G1-library_management/index.php">Catalogue</a></li>
         <?php if ($role === 'librarian'): ?>
           <li class="nav-item"><a class="nav-link" href="/G1-library_management/admin/dashboard.php">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/G1-library_management/admin/add-book.php">Add Book</a></li>
+          <li class="nav-item"><a class="nav-link" href="/G1-library_management/admin/issue-loan.php">Issue Loan</a></li>
+          <li class="nav-item"><a class="nav-link" href="/G1-library_management/admin/settings.php">Settings</a></li>
           <li class="nav-item"><a class="nav-link" href="/G1-library_management/logout.php">Logout</a></li>
         <?php elseif ($role === 'member'): ?>
           <li class="nav-item"><a class="nav-link" href="/G1-library_management/my-loans.php">My Loans</a></li>
